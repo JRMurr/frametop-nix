@@ -32,7 +32,19 @@
           src = pkgs.callPackage ./packages/source.nix { inherit frametop; };
           vrclientDeps = import ./packages/vrclient-deps.nix { inherit (pkgs) libGL libuuid; };
           stb = pkgs.callPackage ./packages/stb.nix { };
-          callPackage = lib.callPackageWith (pkgs // packages // { inherit src vrclientDeps stb; });
+          openvr = pkgs.callPackage ./packages/openvr.nix { };
+          callPackage = lib.callPackageWith (
+            pkgs
+            // packages
+            // {
+              inherit
+                src
+                vrclientDeps
+                stb
+                openvr
+                ;
+            }
+          );
           packages = {
             frametop-src = src;
             ft-screens = callPackage ./packages/ft-screens.nix { };
